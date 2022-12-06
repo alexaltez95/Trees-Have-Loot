@@ -35,29 +35,13 @@ function SearchInTreeAction:perform()
 
 	local player = self.character
 	local isoTree = self.isoTree
-	if ZombRand(5) == 0 then
+	if ZombRand(7) == 0 then
 		-- Big trees
 		if isoTree:getSize() >= 4 then
-			local randomNumber = ZombRand(10);
-			if randomNumber == 0 then
-				player:getInventory():AddItems("Base.TreeBranch", 1);
-			elseif randomNumber == 1 then
-				player:getInventory():AddItems("Base.TreeBranch", 1);
-			elseif randomNumber == 2 then
-				player:getInventory():AddItems("Base.TreeBranch", 1);
-			elseif randomNumber == 3 then
-				player:getInventory():AddItems("Base.TreeBranch", 1);
-			elseif randomNumber == 4 then
-				player:getInventory():AddItems("Base.TreeBranch", 1);
-			elseif randomNumber == 5 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 6 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 7 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 8 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 9 then
+			local randomNumber = ZombRand(1, 11);
+			local obtainedItem = BigTreeLoot[randomNumber];
+			player:getInventory():AddItems(obtainedItem, 1);
+			if ZombRand(10) == 0 then
 				local gloves = player:getWornItem("Hands");
 				if not gloves then
 					if ZombRand(2) == 0 then
@@ -67,31 +51,11 @@ function SearchInTreeAction:perform()
 					end
 				end
 			end
-			
 			-- Small trees
 		elseif isoTree:getSize() > 2 then
-			local randomNumber = ZombRand(10);
-			if randomNumber == 0 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 1 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 2 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 3 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 4 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 5 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 6 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 7 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 8 then
-				player:getInventory():AddItems("Base.Twigs", 1);
-			elseif randomNumber == 9 then
-				player:getInventory():AddItems("Base.TreeBranch", 1);
-			end
+			local randomNumber = ZombRand(1, 11);
+			local obtainedItem = SmallTreeLoot[randomNumber];
+			player:getInventory():AddItems(obtainedItem, 1);
 		end
 	end
 
