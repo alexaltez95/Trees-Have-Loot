@@ -1,0 +1,23 @@
+module BTW
+{
+	imports
+	{
+		Base
+	}
+
+    recipe Attach Hunting Knife to Spear
+	{
+        keep Spoon/Spatula,
+        SpearCrafted,
+        HuntingKnife,
+        LeatherStrips=2,
+        Lighter=2,
+        BTW.ResinBucket=1,
+
+        Result:SpearHuntingKnife,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+}
+

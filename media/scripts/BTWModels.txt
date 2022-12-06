@@ -1,0 +1,6 @@
+module Base {
+    model SpearChippedStone
+	{
+		mesh = Weapons/2Handed/SpearChippedStone,
+	}
+}

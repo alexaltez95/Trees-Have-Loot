@@ -1,0 +1,4 @@
+ItemName_ES = {
+    BTW.ResinBucket = "Cubo de resina",
+	BTW.SpearChippedStone = "Lanza con piedra afilada"
+}
