@@ -12,12 +12,26 @@ function SearchInTreeMenu.doMenu(playerNum, ISContextMenu, worldObjects)
             if primary and secondary then 
                 if ExtractResinWeapons[primary:getFullType()] and ExtractResinBuckets[secondary:getFullType()] and
                 isoTree:getSize() >= 5 then
-                    if secondary:getFullType() == "BTW.ResinBucket" then
-                        if secondary:getUsedDelta() < 1 then
+                    -- First time extracting resine from tree
+                    if isoTree:getModData().BTWresinExtractedDay == nil then
+                        if secondary:getFullType() == "BTW.ResinBucket" then
+                            if secondary:getUsedDelta() < 1 then
+                                local extractResin = ISContextMenu:addOption(getText("ContextMenu_ExtractResinFromTree"), isoTree, SearchInTreeMenu.ExtractResinFromTree, playerNum);
+                            end
+                        else
                             local extractResin = ISContextMenu:addOption(getText("ContextMenu_ExtractResinFromTree"), isoTree, SearchInTreeMenu.ExtractResinFromTree, playerNum);
                         end
+                    -- Tree was already extracted so a minimum time of 20 days must pass to extract again
                     else
-                        local extractResin = ISContextMenu:addOption(getText("ContextMenu_ExtractResinFromTree"), isoTree, SearchInTreeMenu.ExtractResinFromTree, playerNum);
+                        if getGametimeTimestamp() - isoTree:getModData().BTWresinExtractedDay > 1728000 then
+                            if secondary:getFullType() == "BTW.ResinBucket" then
+                                if secondary:getUsedDelta() < 1 then
+                                    local extractResin = ISContextMenu:addOption(getText("ContextMenu_ExtractResinFromTree"), isoTree, SearchInTreeMenu.ExtractResinFromTree, playerNum);
+                                end
+                            else
+                                local extractResin = ISContextMenu:addOption(getText("ContextMenu_ExtractResinFromTree"), isoTree, SearchInTreeMenu.ExtractResinFromTree, playerNum);
+                            end
+                        end
                     end
                 end
             end

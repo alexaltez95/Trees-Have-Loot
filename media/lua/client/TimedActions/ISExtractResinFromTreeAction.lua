@@ -50,6 +50,7 @@ function ExtractResinFromTreeAction:perform()
 		resinBucket:setUsedDelta(resinBucket:getUseDelta());
 		player:setSecondaryHandItem(resinBucket);
 	end
+	isoTree:getModData().BTWresinExtractedDay = getGametimeTimestamp();
 end
 
 function ExtractResinFromTreeAction:new(player, isoTree, time)
