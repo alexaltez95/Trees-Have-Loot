@@ -19,10 +19,9 @@ function ExtractResinFromTreeAction:start()
     player:faceLocation(isoTree:getX(), isoTree:getY())
 	isoTree:getSquare():playSound("crackwood");
 	addSound(player, player:getX(), player:getY(), player:getZ(), 10, 5)
-	self:setActionAnim("Loot");
-	self:setOverrideHandModels(player:getPrimaryHandItem(), nil);
-	player:clearVariable("LootPosition");
-	self:setAnimVariable("LootPosition", "Low");
+	self:setAnimVariable("FoodType", "");
+	self:setActionAnim("fill_container_tap");
+	self:setOverrideHandModels(player:getPrimaryHandItem(), player:getSecondaryHandItem());
 end
 
 function ExtractResinFromTreeAction:stop()
@@ -35,8 +34,22 @@ function ExtractResinFromTreeAction:perform()
 
 	local player = self.character
 	local isoTree = self.isoTree
-
-	
+	local secondary = player:getSecondaryHandItem();
+	if secondary:getFullType() == "BTW.ResinBucket" then
+		local currentResin = secondary:getUsedDelta();
+		player:getInventory():Remove(secondary);
+		local resinBucket = player:getInventory():AddItem("BTW.ResinBucket");
+		resinBucket:setUsedDelta(currentResin + resinBucket:getUseDelta());
+		if resinBucket:getUsedDelta() > 1 then
+			resinBucket:setUsedDelta(1);
+		end
+		player:setSecondaryHandItem(resinBucket);
+	else
+		player:getInventory():Remove(secondary);
+		local resinBucket = player:getInventory():AddItem("BTW.ResinBucket");
+		resinBucket:setUsedDelta(resinBucket:getUseDelta());
+		player:setSecondaryHandItem(resinBucket);
+	end
 end
 
 function ExtractResinFromTreeAction:new(player, isoTree, time)

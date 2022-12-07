@@ -7,12 +7,18 @@ function SearchInTreeMenu.doMenu(playerNum, ISContextMenu, worldObjects)
             local player = getSpecificPlayer(playerNum)
             local primary = player:getPrimaryHandItem();
             local secondary = player:getSecondaryHandItem();
-
             -- Adding context options
             local searchTreeOption = ISContextMenu:addOption(getText("ContextMenu_SearchInTree"), isoTree, SearchInTreeMenu.SearchInTree, playerNum);
             if primary and secondary then 
-                if ExtractResinWeapons[player:getPrimaryHandItem():getFullType()] and player:getSecondaryHandItem():getFullType() == "Base.BucketEmpty" then
-                    local extractResin = ISContextMenu:addOption(getText("ContextMenu_ExtractResinFromTree"), isoTree, SearchInTreeMenu.ExtractResinFromTree, playerNum);
+                if ExtractResinWeapons[primary:getFullType()] and ExtractResinBuckets[secondary:getFullType()] and
+                isoTree:getSize() >= 5 then
+                    if secondary:getFullType() == "BTW.ResinBucket" then
+                        if secondary:getUsedDelta() < 1 then
+                            local extractResin = ISContextMenu:addOption(getText("ContextMenu_ExtractResinFromTree"), isoTree, SearchInTreeMenu.ExtractResinFromTree, playerNum);
+                        end
+                    else
+                        local extractResin = ISContextMenu:addOption(getText("ContextMenu_ExtractResinFromTree"), isoTree, SearchInTreeMenu.ExtractResinFromTree, playerNum);
+                    end
                 end
             end
         end
@@ -30,7 +36,7 @@ end
 function SearchInTreeMenu.ExtractResinFromTree(isoTree, playerNum)
     local player = getSpecificPlayer(playerNum)
     if luautils.walkAdj(player, isoTree:getSquare()) then
-        ISTimedActionQueue.add(ExtractResinFromTreeAction:new(player, isoTree, 300));
+        ISTimedActionQueue.add(ExtractResinFromTreeAction:new(player, isoTree, 1500));
     end
 end
 

@@ -7,11 +7,11 @@ module BTW
 
     recipe Attach Hunting Knife to Spear
 	{
-        keep Spoon/Spatula,
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
         SpearCrafted,
         HuntingKnife,
         LeatherStrips=2,
-        Lighter=2,
+        [Recipe.GetItemTypes.StartFire],
         BTW.ResinBucket=1,
 
         Result:SpearHuntingKnife,
