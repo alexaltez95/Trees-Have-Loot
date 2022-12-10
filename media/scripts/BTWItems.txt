@@ -83,6 +83,15 @@ module BTW {
         WorldStaticModel = AxeHandle,
     }
 
+    item AxeHandleDamaged
+    {
+        Weight	=	1.5,
+        Type	=	Normal,
+        DisplayName	=	Damaged Axe Handle,
+        Icon	=	AxeHandle,
+        WorldStaticModel = AxeHandle,
+    }
+
     item RebuiltAxe
 	{
 	    DisplayCategory = ToolWeapon,
@@ -147,6 +156,15 @@ module BTW {
         Weight	=	1.5,
         Type	=	Normal,
         DisplayName	=	Lumberjack Axe Handle,
+        Icon	=	LumberjackAxeHandle,
+        WorldStaticModel = LumberjackAxeHandle,
+    }
+
+    item LumberjackAxeHandleDamaged
+    {
+        Weight	=	1.5,
+        Type	=	Normal,
+        DisplayName	=	Damaged Lumberjack Axe Handle,
         Icon	=	LumberjackAxeHandle,
         WorldStaticModel = LumberjackAxeHandle,
     }
@@ -221,6 +239,15 @@ module BTW {
         WorldStaticModel = HandAxeHandle,
     }
 
+    item HandAxeHandleDamaged
+    {
+        Weight	=	1.0,
+        Type	=	Normal,
+        DisplayName	=	Damaged Hand Axe Handle,
+        Icon	=	HandAxeHandle,
+        WorldStaticModel = HandAxeHandle,
+    }
+
     item RebuiltHandAxe
 	{
 	    DisplayCategory = ToolWeapon,
@@ -279,6 +306,15 @@ module BTW {
         Weight	=	1.5,
         Type	=	Normal,
         DisplayName	=	Pick Axe Handle,
+        Icon	=	PickAxeHandle,
+        WorldStaticModel = PickAxeHandle,
+    }
+
+    item PickAxeHandleDamaged
+    {
+        Weight	=	1.5,
+        Type	=	Normal,
+        DisplayName	=	Damaged Pick Axe Handle,
         Icon	=	PickAxeHandle,
         WorldStaticModel = PickAxeHandle,
     }
@@ -350,6 +386,15 @@ module BTW {
         WorldStaticModel = HammerHandle,
     }
 
+    item HammerHandleDamaged
+    {
+        Weight	=	0.5,
+        Type	=	Normal,
+        DisplayName	=	Damaged Hammer Handle,
+        Icon	=	HammerHandle,
+        WorldStaticModel = HammerHandle,
+    }
+
     item RebuiltHammer
 	{
 	    DisplayCategory = ToolWeapon,
@@ -410,6 +455,15 @@ module BTW {
         Weight	=	0.5,
         Type	=	Normal,
         DisplayName	=	Ball Peen Hammer Handle,
+        Icon	=	BallPeenHammerHandle,
+        WorldStaticModel = BallPeenHammerHandle,
+    }
+
+    item BallPeenHammerHandleDamaged
+    {
+        Weight	=	0.5,
+        Type	=	Normal,
+        DisplayName	=	Damaged Ball Peen Hammer Handle,
         Icon	=	BallPeenHammerHandle,
         WorldStaticModel = BallPeenHammerHandle,
     }
@@ -478,6 +532,15 @@ module BTW {
         WorldStaticModel = Shovel2Handle,
     }
 
+    item Shovel2HandleDamaged
+    {
+        Weight	=	1,
+        Type	=	Normal,
+        DisplayName	=	Damaged Shovel Handle,
+        Icon	=	Shovel2Handle,
+        WorldStaticModel = Shovel2Handle,
+    }
+
     item RebuiltShovel2
     {
         DisplayCategory = Gardening,
@@ -540,6 +603,15 @@ module BTW {
         Weight	=	1,
         Type	=	Normal,
         DisplayName	=	Snow Shovel Handle,
+        Icon	=	SnowShovelHandle,
+        WorldStaticModel = SnowShovelHandle,
+    }
+
+    item SnowShovelHandleDamaged
+    {
+        Weight	=	1,
+        Type	=	Normal,
+        DisplayName	=	Damaged Snow Shovel Handle,
         Icon	=	SnowShovelHandle,
         WorldStaticModel = SnowShovelHandle,
     }
