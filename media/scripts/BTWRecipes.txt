@@ -5,6 +5,171 @@ module BTW
 		Base
 	}
 
+    recipe Attach Chipped Stone to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        SharpedStone,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearChippedStone,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Attach Bread Knife to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        BreadKnife,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearBreadKnife,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Attach Butter Knife to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        ButterKnife,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearButterKnife,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Attach Fork to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        Fork,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearFork,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Attach Letter Opener to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        LetterOpener,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearLetterOpener,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Attach Scalpel to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        Scalpel,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearScalpel,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Attach Spoon to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        Spoon,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearSpoon,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Attach Scissors to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        Scissors,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearScissors,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Attach Hand Fork to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        HandFork,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearHandFork,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Attach Screwdriver to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        Screwdriver,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearScrewdriver,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Attach Kitchen Knife to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        KitchenKnife,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearKnife,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
     recipe Attach Hunting Knife to Spear
 	{
         keep Spatula/[Recipe.GetItemTypes.Spoon],
@@ -17,6 +182,148 @@ module BTW
         Result:SpearHuntingKnife,
         Time:100.0,
         OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Attach Machete to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        Machete,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearMachete,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Attach Ice Pick to Spear
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        SpearCrafted,
+        IcePick,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:SpearIcePick,
+        Time:100.0,
+        OnCreate:Recipe.OnCreate.UpgradeSpear,
+        Category:Survivalist,
+    }
+
+    recipe Rebuild Axe
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        BTW.AxeHead,
+        BTW.AxeHandle,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:BTW.RebuiltAxe,
+        Time:100.0,
+        Category:Survivalist,
+    }
+
+    recipe Rebuild Lumberjack Axe
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        BTW.LumberjackAxeHead,
+        BTW.LumberjackAxeHandle,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:BTW.RebuiltLumberjackAxe,
+        Time:100.0,
+        Category:Survivalist,
+    }
+
+    recipe Rebuild Hand Axe
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        BTW.HandAxeHead,
+        BTW.HandAxeHandle,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:BTW.RebuiltHandAxe,
+        Time:100.0,
+        Category:Survivalist,
+    }
+
+    recipe Rebuild Pickaxe
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        BTW.PickAxeHead,
+        BTW.PickAxeHandle,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:BTW.RebuiltPickAxe,
+        Time:100.0,
+        Category:Survivalist,
+    }
+
+    recipe Rebuild Hammer
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        BTW.HammerHead,
+        BTW.HammerHandle,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:BTW.RebuiltHammer,
+        Time:100.0,
+        Category:Survivalist,
+    }
+
+    recipe Rebuild Ball Peen Hammer
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        BTW.BallPeenHammerHead,
+        BTW.BallPeenHammerHandle,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:BTW.RebuiltBallPeenHammer,
+        Time:100.0,
+        Category:Survivalist,
+    }
+
+    recipe Rebuild Shovel
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        BTW.Shovel2Head,
+        BTW.Shovel2Handle,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:BTW.RebuiltShovel2,
+        Time:100.0,
+        Category:Survivalist,
+    }
+
+    recipe Rebuild Snow Shovel
+    {
+        keep Spatula/[Recipe.GetItemTypes.Spoon],
+        BTW.SnowShovelHead,
+        BTW.SnowShovelHandle,
+        LeatherStrips=2,
+        [Recipe.GetItemTypes.StartFire],
+        BTW.ResinBucket=1,
+
+        Result:BTW.RebuiltSnowShovel,
+        Time:100.0,
         Category:Survivalist,
     }
 }

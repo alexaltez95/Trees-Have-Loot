@@ -1,0 +1,3 @@
+Recipes_ES = {
+	Recipe_Attach_Chipped_Stone_to_Spear = "Añadir piedra afilada a la lanza",
+}
