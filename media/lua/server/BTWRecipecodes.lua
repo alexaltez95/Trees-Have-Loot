@@ -1,3 +1,7 @@
+function Recipe.GetItemTypes.ChopTree(scriptItems)
+    scriptItems:addAll(getScriptManager():getItemsTag("ChopTree"));
+end
+
 function Recipe.OnCreate.DismantleAxe(items, result, player)
     player:getInventory():AddItem("BTW.AxeHandleDamaged");
 end

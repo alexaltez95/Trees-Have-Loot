@@ -9,8 +9,11 @@ function SearchInTreeMenu.doMenu(playerNum, ISContextMenu, worldObjects)
             local secondary = player:getSecondaryHandItem();
             -- Adding context options
             local searchTreeOption = ISContextMenu:addOption(getText("ContextMenu_SearchInTree"), isoTree, SearchInTreeMenu.SearchInTree, playerNum);
-            if primary and secondary then 
-                if ExtractResinWeapons[primary:getFullType()] and ExtractResinBuckets[secondary:getFullType()] and
+            if primary and secondary then
+                local listOfKnives = getScriptManager():getItemsTag("SharpKnife");
+                local string = tostring(listOfKnives)
+                local knifeEquipped = primary:getType()
+                if string.find(string, knifeEquipped) and ExtractResinBuckets[secondary:getFullType()] and
                 isoTree:getSize() >= 5 then
                     -- First time extracting resine from tree
                     if isoTree:getModData().BTWresinExtractedDay == nil then

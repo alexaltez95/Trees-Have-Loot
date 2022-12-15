@@ -549,5 +549,17 @@ module BTW
         Category:Survivalist,
     }
 
+    /* Other recipes */
+
+    recipe Carve Wooden Bowl
+    {
+        keep [Recipe.GetItemTypes.SharpKnife],
+        keep [Recipe.GetItemTypes.ChopTree],
+        Log,
+
+        Result:Bowl,
+        Time:1500.0,
+        Category:Survivalist,
+    }
 }
 
