@@ -24,4 +24,5 @@ Recipes_ES = {
 	Recipe_Rebuild_Ball_Peen_Hammer = "Reconstruir martillo de bola",
 	Recipe_Rebuild_Shovel = "Reconstruir pala",
 	Recipe_Rebuild_Snow_Shovel = "Reconstruir pala de nieve",
+	Recipe_Carve_Wooden_Bowl = "Tallar cuenco de madera",
 }

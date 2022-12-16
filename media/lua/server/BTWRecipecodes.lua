@@ -33,3 +33,7 @@ end
 function Recipe.OnCreate.SnowShovel(items, result, player)
     player:getInventory():AddItem("BTW.SnowShovelHandleDamaged");
 end
+
+function Recipe.OnCreate.CarveBowl(items, result, player)
+    player:getInventory():AddItems("UnusableWood", ZombRand(1, 4));
+end

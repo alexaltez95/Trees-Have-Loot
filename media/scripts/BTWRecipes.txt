@@ -558,7 +558,8 @@ module BTW
         Log,
 
         Result:Bowl,
-        Time:1500.0,
+        Time:3000.0,
+        OnCreate:Recipe.OnCreate.CarveBowl,
         Category:Survivalist,
     }
 }
