@@ -35,12 +35,12 @@ function SearchInTreeAction:perform()
 
 	local player = self.character
 	local isoTree = self.isoTree
-	if ZombRand(7) == 0 then
+	if ZombRand(3) == 0 then
 		-- Big trees
 		if isoTree:getSize() >= 4 then
 			local randomNumber = ZombRand(1, 11);
 			local obtainedItem = BigTreeLoot[randomNumber];
-			player:getInventory():AddItems(obtainedItem, 1);
+			player:getInventory():AddItem(obtainedItem);
 			if ZombRand(10) == 0 then
 				local gloves = player:getWornItem("Hands");
 				if not gloves then
@@ -55,13 +55,13 @@ function SearchInTreeAction:perform()
 		elseif isoTree:getSize() > 2 then
 			local randomNumber = ZombRand(1, 11);
 			local obtainedItem = SmallTreeLoot[randomNumber];
-			player:getInventory():AddItems(obtainedItem, 1);
+			player:getInventory():AddItem(obtainedItem);
 		end
 	end
 
 	-- Tire the player
 	local currentEndurance = player:getStats():getEndurance();
-	player:getStats():setEndurance(currentEndurance - 0.03);
+	player:getStats():setEndurance(currentEndurance - 0.01);
 	if player:getStats():getEndurance() < 0 then
 		player:getStats():setEndurance(0);
 	end
