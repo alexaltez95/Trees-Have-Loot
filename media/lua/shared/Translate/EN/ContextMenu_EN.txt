@@ -1,4 +1,3 @@
 ContextMenu_EN = {
     ContextMenu_SearchInTree = "Search in tree",
-	ContextMenu_ExtractResinFromTree = "Extract resin from tree",
 }

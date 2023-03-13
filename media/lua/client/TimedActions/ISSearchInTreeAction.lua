@@ -16,11 +16,13 @@ end
 function SearchInTreeAction:start()
 	local player = self.character
 	local isoTree = self.isoTree
+	local primary = player:getPrimaryHandItem();
+	local secondary = player:getSecondaryHandItem();
     player:faceLocation(isoTree:getX(), isoTree:getY())
 	isoTree:getSquare():playSound("RemovePlant");
 	addSound(player, player:getX(), player:getY(), player:getZ(), 10, 5)
 	self:setActionAnim("Loot");
-	self:setOverrideHandModels(nil, nil);
+	self:setOverrideHandModels(primary, secondary);
 	player:clearVariable("LootPosition");
 	self:setAnimVariable("LootPosition", "High");
 end
@@ -35,6 +37,8 @@ function SearchInTreeAction:perform()
 
 	local player = self.character
 	local isoTree = self.isoTree
+	local currentEndurance = player:getStats():getEndurance();
+	-- If roll is success the player finds an item based on tree size
 	if ZombRand(3) == 0 then
 		-- Big trees
 		if isoTree:getSize() >= 4 then
@@ -51,17 +55,17 @@ function SearchInTreeAction:perform()
 					end
 				end
 			end
+			-- Tire the player
+			player:getStats():setEndurance(currentEndurance - 0.03);
 			-- Small trees
 		elseif isoTree:getSize() > 2 then
 			local randomNumber = ZombRand(1, 11);
 			local obtainedItem = SmallTreeLoot[randomNumber];
 			player:getInventory():AddItem(obtainedItem);
+			-- Tire the player
+			player:getStats():setEndurance(currentEndurance - 0.01);
 		end
 	end
-
-	-- Tire the player
-	local currentEndurance = player:getStats():getEndurance();
-	player:getStats():setEndurance(currentEndurance - 0.01);
 	if player:getStats():getEndurance() < 0 then
 		player:getStats():setEndurance(0);
 	end

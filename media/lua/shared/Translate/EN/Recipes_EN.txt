@@ -1,3 +1,0 @@
-Recipes_EN = {
-	Recipe_Attach_Chipped_Stone_to_Spear = "Attach Chipped Stone to Spear",
-}
