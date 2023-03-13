@@ -5,8 +5,6 @@ function SearchInTreeMenu.doMenu(playerNum, ISContextMenu, worldObjects)
         if instanceof(v, "IsoTree") then
             local isoTree = worldObjects[i];
             local player = getSpecificPlayer(playerNum)
-            local primary = player:getPrimaryHandItem();
-            local secondary = player:getSecondaryHandItem();
             -- Adding context options
             local searchTreeOption = ISContextMenu:addOption(getText("ContextMenu_SearchInTree"), isoTree, SearchInTreeMenu.SearchInTree, playerNum);
         end

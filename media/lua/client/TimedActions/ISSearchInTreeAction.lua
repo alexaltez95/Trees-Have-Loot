@@ -39,11 +39,12 @@ function SearchInTreeAction:perform()
 	local isoTree = self.isoTree
 	local currentEndurance = player:getStats():getEndurance();
 	-- If roll is success the player finds an item based on tree size
-	if ZombRand(3) == 0 then
+	if ZombRand(5) == 0 then
 		-- Big trees
 		if isoTree:getSize() >= 4 then
-			local randomNumber = ZombRand(1, 11);
+			local randomNumber = ZombRand(1, #BigTreeLoot);
 			local obtainedItem = BigTreeLoot[randomNumber];
+			--print("Item: " .. obtainedItem);
 			player:getInventory():AddItem(obtainedItem);
 			if ZombRand(10) == 0 then
 				local gloves = player:getWornItem("Hands");
@@ -55,15 +56,24 @@ function SearchInTreeAction:perform()
 					end
 				end
 			end
-			-- Tire the player
-			player:getStats():setEndurance(currentEndurance - 0.03);
+			-- Tire the player when a branch or twigs were found
+			if obtainedItem == "Base.TreeBranch" then
+				player:getStats():setEndurance(currentEndurance - 0.05);
+			elseif obtainedItem == "Base.Twigs" then
+				player:getStats():setEndurance(currentEndurance - 0.03);
+			end
 			-- Small trees
 		elseif isoTree:getSize() > 2 then
-			local randomNumber = ZombRand(1, 11);
+			local randomNumber = ZombRand(1, #SmallTreeLoot);
 			local obtainedItem = SmallTreeLoot[randomNumber];
+			--print("Item: " .. obtainedItem);
 			player:getInventory():AddItem(obtainedItem);
-			-- Tire the player
-			player:getStats():setEndurance(currentEndurance - 0.01);
+			-- Tire the player when a branch or twigs were found
+			if obtainedItem == "Base.TreeBranch" then
+				player:getStats():setEndurance(currentEndurance - 0.05);
+			elseif obtainedItem == "Base.Twigs" then
+				player:getStats():setEndurance(currentEndurance - 0.03);
+			end
 		end
 	end
 	if player:getStats():getEndurance() < 0 then
