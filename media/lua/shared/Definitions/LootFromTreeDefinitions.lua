@@ -1,3 +1,31 @@
+SmallWinterTreeLoot = {
+    "Base.TreeBranch",
+}
+BigWinterTreeLoot = {
+    "Base.TreeBranch",
+}
+
+SmallAutumnTreeLoot = {
+    "Base.TreeBranch",
+}
+BigAutumnTreeLoot = {
+    "Base.TreeBranch",
+}
+
+SmallSpringTreeLoot = {
+    "Base.TreeBranch",
+}
+BigSpringTreeLoot = {
+    "Base.TreeBranch",
+}
+
+SmallSummerTreeLoot = {
+    "Base.TreeBranch",
+}
+BigSummerTreeLoot = {
+    "Base.TreeBranch",
+}
+
 SmallTreeLoot = {
     "Base.TreeBranch",
     "Base.TreeBranch",
