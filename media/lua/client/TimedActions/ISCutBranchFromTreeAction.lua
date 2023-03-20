@@ -54,6 +54,13 @@ function CutBranchFromTreeAction:perform()
 
     if primary:getCategories():contains("Axe") then
         treeSquare:AddWorldInventoryItem("Base.TreeBranch", treeSquare:getX() + ZombRand(0, 10)/10, treeSquare:getY() + ZombRand(0, 10)/10, treeSquare:getZ());
+        if ZombRand(30 - player:getPerkLevel(Perks.Strength)) == 0 then
+            if ZombRand(2) == 0 then
+                treeSquare:AddWorldInventoryItem("Base.DeadSquirrel", treeSquare:getX() + ZombRand(0, 10)/10, treeSquare:getY() + ZombRand(0, 10)/10, treeSquare:getZ());
+            else
+                treeSquare:AddWorldInventoryItem("Base.DeadBird", treeSquare:getX() + ZombRand(0, 10)/10, treeSquare:getY() + ZombRand(0, 10)/10, treeSquare:getZ());
+            end
+        end
     else
         player:getInventory():AddItem("Base.TreeBranch");
     end
