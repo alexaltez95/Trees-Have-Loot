@@ -45,7 +45,6 @@ function SearchInTreeAction:perform()
 	-- Player
 	local player = self.character
 	local currentEndurance = player:getStats():getEndurance();
-	local primary = player:getPrimaryHandItem();
 
 	-- Tree
 	local isoTree = self.isoTree
@@ -57,16 +56,6 @@ function SearchInTreeAction:perform()
 
 	-- BIG TREES
 	if isoTree:getSize() >= 4 then
-
-		local listOfKnives = tostring(getScriptManager():getItemsTag("SharpKnife"));
-		print(listOfKnives)
-		local listOfAxes = tostring(getScriptManager():getItemsTag("ChopTree"));
-		print(listOfAxes)
-		if primary and (string.find(listOfKnives, primary:getType()) or string.find(listOfAxes, primary:getType())) then
-			print("Player has one knife of axe")
-			return
-		end
-		print("Code ran after checking if equipped knife or axe")
 		-- Very cold (Winter)
 		if currentTemperature < 7 then
 			local randomNumber = ZombRand(1, #BigWinterTreeLoot);
