@@ -25,7 +25,7 @@ function CutBranchFromTreeAction:start()
             self:setActionAnim("Loot");
             player:clearVariable("LootPosition");
             self:setAnimVariable("LootPosition", "High");
-        elseif isoTree:getSize() > 2 then
+        elseif isoTree:getSize() >= 2 then
             self:setActionAnim("Loot");
             player:clearVariable("LootPosition");
             self:setAnimVariable("LootPosition", "");
