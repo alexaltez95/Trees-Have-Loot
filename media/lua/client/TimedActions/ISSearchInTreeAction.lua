@@ -15,14 +15,23 @@ end
 
 function SearchInTreeAction:start()
 	local player = self.character
+	local primary = player:getPrimaryHandItem();
 	local isoTree = self.isoTree
     player:faceLocation(isoTree:getX(), isoTree:getY())
 	isoTree:getSquare():playSound("RemovePlant");
 	addSound(player, player:getX(), player:getY(), player:getZ(), 10, 5)
-	self:setActionAnim("Loot");
-	self:setOverrideHandModels(nil, nil);
-	player:clearVariable("LootPosition");
-	self:setAnimVariable("LootPosition", "High");
+	if isoTree:getSize() >= 4 then
+		self:setActionAnim("Loot");
+		self:setOverrideHandModels(primary, nil);
+		player:clearVariable("LootPosition");
+		self:setAnimVariable("LootPosition", "High");
+	elseif isoTree:getSize() > 2 then
+		self:setActionAnim("Loot");
+		self:setOverrideHandModels(primary, nil);
+		player:clearVariable("LootPosition");
+		self:setAnimVariable("LootPosition", "");
+	end
+
 end
 
 function SearchInTreeAction:stop()
@@ -33,18 +42,49 @@ function SearchInTreeAction:perform()
 
     ISBaseTimedAction.perform(self);
 
+	-- Player
 	local player = self.character
+	local currentEndurance = player:getStats():getEndurance();
+
+	-- Tree
 	local isoTree = self.isoTree
 	local spriteName = isoTree:getSprite():getName();
-	local currentEndurance = player:getStats():getEndurance();
-	-- If roll is success the player finds an item based on tree size
-	if ZombRand(5) == 0 then
-		-- Big trees
+
+	-- Climate
+	local climateManager = getClimateManager();
+	local currentTemperature = climateManager:getTemperature();
+
+	if ZombRand(13 - player:getPerkLevel(Perks.PlantScavenging)) == 0 then
+		-- BIG TREES
 		if isoTree:getSize() >= 4 then
-			local randomNumber = ZombRand(1, #BigTreeLoot);
-			local obtainedItem = BigTreeLoot[randomNumber];
-			--print("Item: " .. obtainedItem);
-			player:getInventory():AddItem(obtainedItem);
+			-- Very cold (Winter)
+			if currentTemperature < 7 then
+				local randomNumber = ZombRand(1, #BigWinterTreeLoot);
+				local obtainedItem = BigWinterTreeLoot[randomNumber];
+				--print("Item: " .. obtainedItem);
+				player:getInventory():AddItem(obtainedItem);
+
+				-- Cold (Autumn)
+			elseif currentTemperature >= 7 and currentTemperature < 15 then
+				local randomNumber = ZombRand(1, #BigAutumnTreeLoot);
+				local obtainedItem = BigAutumnTreeLoot[randomNumber];
+				--print("Item: " .. obtainedItem);
+				player:getInventory():AddItem(obtainedItem);
+
+				-- Slightly hot (Spring)
+			elseif currentTemperature >= 15 and currentTemperature < 25 then
+				local randomNumber = ZombRand(1, #BigSpringTreeLoot);
+				local obtainedItem = BigSpringTreeLoot[randomNumber];
+				--print("Item: " .. obtainedItem);
+				player:getInventory():AddItem(obtainedItem);
+
+				-- Very hot (Summer)
+			elseif currentTemperature >= 25 then
+				local randomNumber = ZombRand(1, #BigSummerTreeLoot);
+				local obtainedItem = BigSummerTreeLoot[randomNumber];
+				--print("Item: " .. obtainedItem);
+				player:getInventory():AddItem(obtainedItem);
+			end
 
 			-- If no gloves the player may hurt its hands when looting big trees
 			local gloves = player:getWornItem("Hands");
@@ -60,27 +100,52 @@ function SearchInTreeAction:perform()
 
 			-- Tire the player when a branch or twigs were found (The player has to pluck the branch or twig from the tree)
 			if obtainedItem == "Base.TreeBranch" then
-				player:getStats():setEndurance(currentEndurance - 0.05);
+				player:getStats():setEndurance(currentEndurance - 0.07);
 			elseif obtainedItem == "Base.Twigs" then
 				player:getStats():setEndurance(currentEndurance - 0.03);
 			end
 
-			-- Small trees
+			-- SMALL TREES
 		elseif isoTree:getSize() > 2 then
-			local randomNumber = ZombRand(1, #SmallTreeLoot);
-			local obtainedItem = SmallTreeLoot[randomNumber];
-			--print("Item: " .. obtainedItem);
-			player:getInventory():AddItem(obtainedItem);
+
+			-- Very cold (Winter)
+			if currentTemperature < 7 then
+				local randomNumber = ZombRand(1, #SmallWinterTreeLoot);
+				local obtainedItem = SmallWinterTreeLoot[randomNumber];
+				--print("Item: " .. obtainedItem);
+				player:getInventory():AddItem(obtainedItem);
+
+				-- Cold (Autumn)
+			elseif currentTemperature >= 7 and currentTemperature < 15 then
+				local randomNumber = ZombRand(1, #SmallAutumnTreeLoot);
+				local obtainedItem = SmallAutumnTreeLoot[randomNumber];
+				--print("Item: " .. obtainedItem);
+				player:getInventory():AddItem(obtainedItem);
+
+				-- Slightly hot (Spring)
+			elseif currentTemperature >= 15 and currentTemperature < 25 then
+				local randomNumber = ZombRand(1, #SmallSpringTreeLoot);
+				local obtainedItem = SmallSpringTreeLoot[randomNumber];
+				--print("Item: " .. obtainedItem);
+				player:getInventory():AddItem(obtainedItem);
+
+				-- Very hot (Summer)
+			elseif currentTemperature >= 25 then
+				local randomNumber = ZombRand(1, #SmallSummerTreeLoot);
+				local obtainedItem = SmallSummerTreeLoot[randomNumber];
+				--print("Item: " .. obtainedItem);
+				player:getInventory():AddItem(obtainedItem);
+			end
 
 			-- Tire the player when a branch or twigs were found (The player has to pluck the branch or twig from the tree)
 			if obtainedItem == "Base.TreeBranch" then
-				player:getStats():setEndurance(currentEndurance - 0.05);
+				player:getStats():setEndurance(currentEndurance - 0.07);
 			elseif obtainedItem == "Base.Twigs" then
 				player:getStats():setEndurance(currentEndurance - 0.03);
 			end
-
 		end
 	end
+
 	if player:getStats():getEndurance() < 0 then
 		player:getStats():setEndurance(0);
 	end
@@ -89,7 +154,7 @@ function SearchInTreeAction:perform()
 	if table.concat(PineTreesDefinitions, ","):find(spriteName) then
 		local treeSquare = isoTree:getSquare()
 		for i=0, isoTree:getSize(), 1 do
-			if ZombRand(30 - player:getPerkLevel(Perks.Strength)) == 0 then
+			if ZombRand(20 - player:getPerkLevel(Perks.Strength)) == 0 then
 				treeSquare:AddWorldInventoryItem("Base.Pinecone", treeSquare:getX() + ZombRand(0, 10)/10, treeSquare:getY() + ZombRand(0, 10)/10, treeSquare:getZ());
 				--print("Spawned a Pine cone")
 			end
