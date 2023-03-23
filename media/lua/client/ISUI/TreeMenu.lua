@@ -21,9 +21,7 @@ function SearchInTreeMenu.doMenu(playerNum, ISContextMenu, worldObjects)
                 if isoTree:getSize() >= 2 and isoTree:getModData().THLBranchWasCut == nil then
                     local cutBranchFromTreeOption = ISContextMenu:addOption(getText("ContextMenu_CutBranchFromTree"), isoTree, SearchInTreeMenu.CutBranchFromTree, playerNum);
                 else
-                    if isoTree:getSize() >= 4 and getGametimeTimestamp() - isoTree:getModData().THLBranchWasCut > 1296000 then
-                        local cutBranchFromTreeOption = ISContextMenu:addOption(getText("ContextMenu_CutBranchFromTree"), isoTree, SearchInTreeMenu.CutBranchFromTree, playerNum);
-                    elseif isoTree:getSize() >= 2 and getGametimeTimestamp() - isoTree:getModData().THLBranchWasCut > 2160000 then
+                    if isoTree:getSize() >= 2 and getGametimeTimestamp() - isoTree:getModData().THLBranchWasCut > 2592000 then
                         local cutBranchFromTreeOption = ISContextMenu:addOption(getText("ContextMenu_CutBranchFromTree"), isoTree, SearchInTreeMenu.CutBranchFromTree, playerNum);
                     end
                 end
