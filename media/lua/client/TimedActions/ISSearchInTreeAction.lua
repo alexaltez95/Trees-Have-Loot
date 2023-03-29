@@ -154,8 +154,11 @@ function SearchInTreeAction:perform()
 
 	if table.concat(FruitTreesDefinitions, ","):find(spriteName) then
 		print("Tree is a fruit tree");
+		if isoTree:getModData().THLRecentlyAddedFruit == nil then
+			isoTree:getModData().THLRecentlyAddedFruit = 0;
+		end
 		-- Fruits may only be obtained if the loot were bugs
-		if isoTree:getSize() >= 4 and currentTemperature > 10 and not (obtainedItem == "Base.TreeBranch" or obtainedItem == "Base.Twigs" or obtainedItem == "Base.WildEggs") then
+		if isoTree:getSize() >= 4 and currentTemperature > 10 and not (obtainedItem == "Base.TreeBranch" or obtainedItem == "Base.Twigs" or obtainedItem == "Base.WildEggs") and getGametimeTimestamp() - isoTree:getModData().THLRecentlyAddedFruit > 604800 then
 			print("Tree is big and player did not obtained a Branch, Twig or Wild Egg");
 			local randNum = ZombRand((30 - currentTemperature) - player:getPerkLevel(Perks.PlantScavenging)) == 0;
 			if randNum < 0 then
@@ -176,8 +179,7 @@ function SearchInTreeAction:perform()
 					print("Old tree, giving " .. isoTree:getModData().THLAssignedFruit)
 					player:getInventory():AddItem(isoTree:getModData().THLAssignedFruit);
 				end
-
-
+				isoTree:getModData().THLRecentlyAddedFruit = getGametimeTimestamp();
 			end
 		end
 	end
