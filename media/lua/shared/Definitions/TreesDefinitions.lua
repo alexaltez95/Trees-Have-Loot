@@ -14,3 +14,8 @@ PineTreesDefinitions = {
     "e_virginiapineJUMBO_1_2",
     "e_virginiapineJUMBO_1_3",
 }
+
+FruitTreesDefinitions = {
+    "e_cockspurhawthornJUMBO_1_0",
+    "e_cockspurhawthornJUMBO_1_1",
+}
