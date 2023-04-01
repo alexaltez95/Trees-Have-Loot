@@ -303,3 +303,13 @@ BigSummerTreeLoot = {
     "Base.WildEggs",
     "Base.WildEggs",
 }
+
+FruitsLoot = {
+    "Base.Lemon",
+    "Base.Lime",
+    "Base.Grapefruit",
+    "Base.Peach",
+    "Base.Pear",
+    "Base.Orange",
+    "Base.Apple"
+}

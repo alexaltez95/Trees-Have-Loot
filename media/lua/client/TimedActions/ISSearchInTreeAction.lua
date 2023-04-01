@@ -49,39 +49,42 @@ function SearchInTreeAction:perform()
 	-- Tree
 	local isoTree = self.isoTree
 	local spriteName = isoTree:getSprite():getName();
+	--print("isoTree: " .. isoTree:getSize())
 
 	-- Climate
 	local climateManager = getClimateManager();
 	local currentTemperature = climateManager:getTemperature();
 
-	if ZombRand(13 - player:getPerkLevel(Perks.PlantScavenging)) == 0 then
+	local obtainedItem = "";
+
+	if ZombRand(17 - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize()) == 0 then
 		-- BIG TREES
 		if isoTree:getSize() >= 4 then
 			-- Very cold (Winter)
 			if currentTemperature < 7 then
 				local randomNumber = ZombRand(1, #BigWinterTreeLoot);
-				local obtainedItem = BigWinterTreeLoot[randomNumber];
+				obtainedItem = BigWinterTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
 				player:getInventory():AddItem(obtainedItem);
 
 				-- Cold (Autumn)
 			elseif currentTemperature >= 7 and currentTemperature < 15 then
 				local randomNumber = ZombRand(1, #BigAutumnTreeLoot);
-				local obtainedItem = BigAutumnTreeLoot[randomNumber];
+				obtainedItem = BigAutumnTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
 				player:getInventory():AddItem(obtainedItem);
 
 				-- Slightly hot (Spring)
 			elseif currentTemperature >= 15 and currentTemperature < 25 then
 				local randomNumber = ZombRand(1, #BigSpringTreeLoot);
-				local obtainedItem = BigSpringTreeLoot[randomNumber];
+				obtainedItem = BigSpringTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
 				player:getInventory():AddItem(obtainedItem);
 
 				-- Very hot (Summer)
 			elseif currentTemperature >= 25 then
 				local randomNumber = ZombRand(1, #BigSummerTreeLoot);
-				local obtainedItem = BigSummerTreeLoot[randomNumber];
+				obtainedItem = BigSummerTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
 				player:getInventory():AddItem(obtainedItem);
 			end
@@ -111,28 +114,28 @@ function SearchInTreeAction:perform()
 			-- Very cold (Winter)
 			if currentTemperature < 7 then
 				local randomNumber = ZombRand(1, #SmallWinterTreeLoot);
-				local obtainedItem = SmallWinterTreeLoot[randomNumber];
+				obtainedItem = SmallWinterTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
 				player:getInventory():AddItem(obtainedItem);
 
 				-- Cold (Autumn)
 			elseif currentTemperature >= 7 and currentTemperature < 15 then
 				local randomNumber = ZombRand(1, #SmallAutumnTreeLoot);
-				local obtainedItem = SmallAutumnTreeLoot[randomNumber];
+				obtainedItem = SmallAutumnTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
 				player:getInventory():AddItem(obtainedItem);
 
 				-- Slightly hot (Spring)
 			elseif currentTemperature >= 15 and currentTemperature < 25 then
 				local randomNumber = ZombRand(1, #SmallSpringTreeLoot);
-				local obtainedItem = SmallSpringTreeLoot[randomNumber];
+				obtainedItem = SmallSpringTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
 				player:getInventory():AddItem(obtainedItem);
 
 				-- Very hot (Summer)
 			elseif currentTemperature >= 25 then
 				local randomNumber = ZombRand(1, #SmallSummerTreeLoot);
-				local obtainedItem = SmallSummerTreeLoot[randomNumber];
+				obtainedItem = SmallSummerTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
 				player:getInventory():AddItem(obtainedItem);
 			end
@@ -150,6 +153,42 @@ function SearchInTreeAction:perform()
 		player:getStats():setEndurance(0);
 	end
 
+	if table.concat(FruitTreesDefinitions, ","):find(spriteName) then
+		--print("Tree is a fruit tree");
+		if isoTree:getModData().THLRecentlyAddedFruit == nil then
+			isoTree:getModData().THLRecentlyAddedFruit = 0;
+		end
+		-- Fruits may only be obtained if the loot were bugs
+		if isoTree:getSize() >= 4 and currentTemperature > 10 and not (obtainedItem == "Base.TreeBranch" or obtainedItem == "Base.Twigs" or obtainedItem == "Base.WildEggs") and getGametimeTimestamp() - isoTree:getModData().THLRecentlyAddedFruit > 604800 then
+			--print("Tree is big and player did not obtained a Branch, Twig or Wild Egg");
+			local randNum = ZombRand(45 - currentTemperature - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize());
+			if randNum < 0 then
+				randNum = 0;
+			end
+			--print("randNum: " .. randNum)
+			if randNum == 0 then
+				--print("Roll is success, adding a fruit")
+				if isoTree:getModData().THLAssignedFruit == nil then
+					--print("New tree, selecting a fruit to assign")
+					local randomNumber = ZombRand(1, #FruitsLoot);
+					local obtainedItem = FruitsLoot[randomNumber];
+					--print(obtainedItem)
+					player:getInventory():AddItem(obtainedItem);
+					isoTree:getModData().THLAssignedFruit = obtainedItem;
+					--print(obtainedItem .. " added")
+					--print("isoTree:getModData().THLAssignedFruit: " .. isoTree:getModData().THLAssignedFruit)
+				else
+					--print("Old tree, giving " .. isoTree:getModData().THLAssignedFruit)
+					player:getInventory():AddItem(isoTree:getModData().THLAssignedFruit);
+				end
+				if ZombRand(isoTree:getSize()) == 0 then
+					isoTree:getModData().THLRecentlyAddedFruit = getGametimeTimestamp();
+				end
+				--print("isoTree:getModData().THLRecentlyAddedFruit: " .. isoTree:getModData().THLRecentlyAddedFruit)
+			end
+		end
+	end
+
 	-- If tree is a pine tree there are chances of pine cones to fall to the floor
 	if table.concat(PineTreesDefinitions, ","):find(spriteName) then
 		local treeSquare = isoTree:getSquare()
@@ -160,6 +199,12 @@ function SearchInTreeAction:perform()
 			end
 		end
 	end
+
+	if obtainedItem ~= "" then
+		local newXp = ZombRand((player:getPerkLevel(Perks.PlantScavenging) + 1) * ZombRand(5, 10))
+		player:getXp():AddXP(Perks.PlantScavenging, newXp);
+	end
+
 end
 
 function SearchInTreeAction:new(player, isoTree, time)
