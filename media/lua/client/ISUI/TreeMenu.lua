@@ -5,7 +5,7 @@ function SearchInTreeMenu.doMenu(playerNum, ISContextMenu, worldObjects)
         if instanceof(v, "IsoTree") then
             local isoTree = worldObjects[i];
             local spriteName = isoTree:getSprite():getName();
-            print("spriteName: " .. spriteName)
+            --print("spriteName: " .. spriteName)
             local player = getSpecificPlayer(playerNum)
             local primary = player:getPrimaryHandItem();
             local listOfKnives = tostring(getScriptManager():getItemsTag("SharpKnife"));

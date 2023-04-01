@@ -49,6 +49,7 @@ function SearchInTreeAction:perform()
 	-- Tree
 	local isoTree = self.isoTree
 	local spriteName = isoTree:getSprite():getName();
+	--print("isoTree: " .. isoTree:getSize())
 
 	-- Climate
 	local climateManager = getClimateManager();
@@ -56,7 +57,7 @@ function SearchInTreeAction:perform()
 
 	local obtainedItem = "";
 
-	if ZombRand(13 - player:getPerkLevel(Perks.PlantScavenging)) == 0 then
+	if ZombRand(17 - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize()) == 0 then
 		-- BIG TREES
 		if isoTree:getSize() >= 4 then
 			-- Very cold (Winter)
@@ -153,33 +154,37 @@ function SearchInTreeAction:perform()
 	end
 
 	if table.concat(FruitTreesDefinitions, ","):find(spriteName) then
-		print("Tree is a fruit tree");
+		--print("Tree is a fruit tree");
 		if isoTree:getModData().THLRecentlyAddedFruit == nil then
 			isoTree:getModData().THLRecentlyAddedFruit = 0;
 		end
 		-- Fruits may only be obtained if the loot were bugs
 		if isoTree:getSize() >= 4 and currentTemperature > 10 and not (obtainedItem == "Base.TreeBranch" or obtainedItem == "Base.Twigs" or obtainedItem == "Base.WildEggs") and getGametimeTimestamp() - isoTree:getModData().THLRecentlyAddedFruit > 604800 then
-			print("Tree is big and player did not obtained a Branch, Twig or Wild Egg");
-			local randNum = ZombRand((30 - currentTemperature) - player:getPerkLevel(Perks.PlantScavenging)) == 0;
+			--print("Tree is big and player did not obtained a Branch, Twig or Wild Egg");
+			local randNum = ZombRand(45 - currentTemperature - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize());
 			if randNum < 0 then
 				randNum = 0;
 			end
-			print("randNum: " .. randNum)
+			--print("randNum: " .. randNum)
 			if randNum == 0 then
-				print("Roll is success, adding a fruit")
+				--print("Roll is success, adding a fruit")
 				if isoTree:getModData().THLAssignedFruit == nil then
-					print("New tree, selecting a fruit to assign")
+					--print("New tree, selecting a fruit to assign")
 					local randomNumber = ZombRand(1, #FruitsLoot);
-					local fruit = FruitsLoot[randomNumber];
-					print(fruit)
-					player:getInventory():AddItem(fruit);
-					isoTree:getModData().THLAssignedFruit = fruit;
-					print(fruit .. " added")
+					local obtainedItem = FruitsLoot[randomNumber];
+					--print(obtainedItem)
+					player:getInventory():AddItem(obtainedItem);
+					isoTree:getModData().THLAssignedFruit = obtainedItem;
+					--print(obtainedItem .. " added")
+					--print("isoTree:getModData().THLAssignedFruit: " .. isoTree:getModData().THLAssignedFruit)
 				else
-					print("Old tree, giving " .. isoTree:getModData().THLAssignedFruit)
+					--print("Old tree, giving " .. isoTree:getModData().THLAssignedFruit)
 					player:getInventory():AddItem(isoTree:getModData().THLAssignedFruit);
 				end
-				isoTree:getModData().THLRecentlyAddedFruit = getGametimeTimestamp();
+				if ZombRand(isoTree:getSize()) == 0 then
+					isoTree:getModData().THLRecentlyAddedFruit = getGametimeTimestamp();
+				end
+				--print("isoTree:getModData().THLRecentlyAddedFruit: " .. isoTree:getModData().THLRecentlyAddedFruit)
 			end
 		end
 	end
@@ -194,6 +199,12 @@ function SearchInTreeAction:perform()
 			end
 		end
 	end
+
+	if obtainedItem ~= "" then
+		local newXp = ZombRand((player:getPerkLevel(Perks.PlantScavenging) + 1) * ZombRand(5, 10))
+		player:getXp():AddXP(Perks.PlantScavenging, newXp);
+	end
+
 end
 
 function SearchInTreeAction:new(player, isoTree, time)
