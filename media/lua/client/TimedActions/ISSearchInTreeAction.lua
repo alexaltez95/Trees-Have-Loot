@@ -25,7 +25,7 @@ function SearchInTreeAction:start()
 		self:setOverrideHandModels(primary, nil);
 		player:clearVariable("LootPosition");
 		self:setAnimVariable("LootPosition", "High");
-	elseif isoTree:getSize() > 2 then
+	elseif isoTree:getSize() >= 2 then
 		self:setActionAnim("Loot");
 		self:setOverrideHandModels(primary, nil);
 		player:clearVariable("LootPosition");
@@ -57,36 +57,42 @@ function SearchInTreeAction:perform()
 
 	local obtainedItem = "";
 
-	if ZombRand(17 - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize()) == 0 then
+	local randomNumber = 13 - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize()
+	if randomNumber < 0 then
+		randomNumber = 0;
+	end
+	local item;
+
+	if randomNumber == 0 then
 		-- BIG TREES
 		if isoTree:getSize() >= 4 then
 			-- Very cold (Winter)
 			if currentTemperature < 7 then
-				local randomNumber = ZombRand(1, #BigWinterTreeLoot);
+				randomNumber = ZombRand(1, #BigWinterTreeLoot);
 				obtainedItem = BigWinterTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
-				player:getInventory():AddItem(obtainedItem);
+				item = player:getInventory():AddItem(obtainedItem);
 
 				-- Cold (Autumn)
 			elseif currentTemperature >= 7 and currentTemperature < 15 then
-				local randomNumber = ZombRand(1, #BigAutumnTreeLoot);
+				randomNumber = ZombRand(1, #BigAutumnTreeLoot);
 				obtainedItem = BigAutumnTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
-				player:getInventory():AddItem(obtainedItem);
+				item = player:getInventory():AddItem(obtainedItem);
 
 				-- Slightly hot (Spring)
 			elseif currentTemperature >= 15 and currentTemperature < 25 then
-				local randomNumber = ZombRand(1, #BigSpringTreeLoot);
+				randomNumber = ZombRand(1, #BigSpringTreeLoot);
 				obtainedItem = BigSpringTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
-				player:getInventory():AddItem(obtainedItem);
+				item = player:getInventory():AddItem(obtainedItem);
 
 				-- Very hot (Summer)
 			elseif currentTemperature >= 25 then
-				local randomNumber = ZombRand(1, #BigSummerTreeLoot);
+				randomNumber = ZombRand(1, #BigSummerTreeLoot);
 				obtainedItem = BigSummerTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
-				player:getInventory():AddItem(obtainedItem);
+				item = player:getInventory():AddItem(obtainedItem);
 			end
 
 			-- If no gloves the player may hurt its hands when looting big trees
@@ -113,31 +119,31 @@ function SearchInTreeAction:perform()
 
 			-- Very cold (Winter)
 			if currentTemperature < 7 then
-				local randomNumber = ZombRand(1, #SmallWinterTreeLoot);
+				randomNumber = ZombRand(1, #SmallWinterTreeLoot);
 				obtainedItem = SmallWinterTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
-				player:getInventory():AddItem(obtainedItem);
+				item = player:getInventory():AddItem(obtainedItem);
 
 				-- Cold (Autumn)
 			elseif currentTemperature >= 7 and currentTemperature < 15 then
-				local randomNumber = ZombRand(1, #SmallAutumnTreeLoot);
+				randomNumber = ZombRand(1, #SmallAutumnTreeLoot);
 				obtainedItem = SmallAutumnTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
-				player:getInventory():AddItem(obtainedItem);
+				item = player:getInventory():AddItem(obtainedItem);
 
 				-- Slightly hot (Spring)
 			elseif currentTemperature >= 15 and currentTemperature < 25 then
-				local randomNumber = ZombRand(1, #SmallSpringTreeLoot);
+				randomNumber = ZombRand(1, #SmallSpringTreeLoot);
 				obtainedItem = SmallSpringTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
-				player:getInventory():AddItem(obtainedItem);
+				item = player:getInventory():AddItem(obtainedItem);
 
 				-- Very hot (Summer)
 			elseif currentTemperature >= 25 then
-				local randomNumber = ZombRand(1, #SmallSummerTreeLoot);
+				randomNumber = ZombRand(1, #SmallSummerTreeLoot);
 				obtainedItem = SmallSummerTreeLoot[randomNumber];
 				--print("Item: " .. obtainedItem);
-				player:getInventory():AddItem(obtainedItem);
+				item = player:getInventory():AddItem(obtainedItem);
 			end
 
 			-- Tire the player when a branch or twigs were found (The player has to pluck the branch or twig from the tree)
@@ -153,13 +159,21 @@ function SearchInTreeAction:perform()
 		player:getStats():setEndurance(0);
 	end
 
+	if obtainedItem == "Base.DeadBird" or obtainedItem == "Base.DeadSquirrel" or obtainedItem == "Base.DeadMouse" or obtainedItem == "Base.DeadRat" then
+		local freshLimit = item:getOffAge() - (item:getOffAge() / 4);
+		item:setAge(ZombRandFloat(freshLimit, item:getOffAgeMax()));
+	end
+
 	if table.concat(FruitTreesDefinitions, ","):find(spriteName) then
 		--print("Tree is a fruit tree");
 		if isoTree:getModData().THLRecentlyAddedFruit == nil then
 			isoTree:getModData().THLRecentlyAddedFruit = 0;
 		end
 		-- Fruits may only be obtained if the loot were bugs
-		if isoTree:getSize() >= 4 and currentTemperature > 10 and not (obtainedItem == "Base.TreeBranch" or obtainedItem == "Base.Twigs" or obtainedItem == "Base.WildEggs") and getGametimeTimestamp() - isoTree:getModData().THLRecentlyAddedFruit > 604800 then
+		if isoTree:getSize() >= 4 and currentTemperature > 10 and not
+		(obtainedItem == "Base.TreeBranch" or obtainedItem == "Base.Twigs" or obtainedItem == "Base.WildEggs" or
+		obtainedItem == "Base.DeadBird" or obtainedItem == "Base.DeadSquirrel" or obtainedItem == "Base.DeadMouse" or obtainedItem == "Base.DeadRat") and
+		getGametimeTimestamp() - isoTree:getModData().THLRecentlyAddedFruit > 604800 then
 			--print("Tree is big and player did not obtained a Branch, Twig or Wild Egg");
 			local randNum = ZombRand(45 - currentTemperature - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize());
 			if randNum < 0 then
@@ -173,13 +187,20 @@ function SearchInTreeAction:perform()
 					local randomNumber = ZombRand(1, #FruitsLoot);
 					local obtainedItem = FruitsLoot[randomNumber];
 					--print(obtainedItem)
-					player:getInventory():AddItem(obtainedItem);
+					item = player:getInventory():AddItem(obtainedItem);
 					isoTree:getModData().THLAssignedFruit = obtainedItem;
+
+					local freshLimit = item:getOffAge() - (item:getOffAge() / 4);
+					item:setAge(ZombRandFloat(freshLimit, item:getOffAgeMax()));
+
 					--print(obtainedItem .. " added")
 					--print("isoTree:getModData().THLAssignedFruit: " .. isoTree:getModData().THLAssignedFruit)
 				else
 					--print("Old tree, giving " .. isoTree:getModData().THLAssignedFruit)
-					player:getInventory():AddItem(isoTree:getModData().THLAssignedFruit);
+					item = player:getInventory():AddItem(isoTree:getModData().THLAssignedFruit);
+
+					local freshLimit = item:getOffAge() - (item:getOffAge() / 4);
+					item:setAge(ZombRandFloat(freshLimit, item:getOffAgeMax()));
 				end
 				if ZombRand(isoTree:getSize()) == 0 then
 					isoTree:getModData().THLRecentlyAddedFruit = getGametimeTimestamp();
@@ -201,8 +222,16 @@ function SearchInTreeAction:perform()
 	end
 
 	if obtainedItem ~= "" then
-		local newXp = ZombRand((player:getPerkLevel(Perks.PlantScavenging) + 1) * ZombRand(5, 10))
+		local newXp = ZombRand((player:getPerkLevel(Perks.PlantScavenging) + 1) * ZombRand(5, 10)) / 2
+		--print("XP: " .. newXp)
 		player:getXp():AddXP(Perks.PlantScavenging, newXp);
+
+		local textToDisplay = item:getDisplayName() .. " (" .. getText("IGUI_perks_Foraging") .. ": " .. newXp .. ")";
+		HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
+		if ZombRand(isoTree:getSize()) == 0 then
+			isoTree:getModData().THLDepletedLoot = getGametimeTimestamp();
+			--print("isoTree:getModData().THLDepletedLoot: " .. isoTree:getModData().THLDepletedLoot)
+		end
 	end
 
 end

@@ -6,14 +6,19 @@ function SearchInTreeMenu.doMenu(playerNum, ISContextMenu, worldObjects)
             local isoTree = worldObjects[i];
             local spriteName = isoTree:getSprite():getName();
             --print("spriteName: " .. spriteName)
+            --print("Tree size: " .. isoTree:getSize())
             local player = getSpecificPlayer(playerNum)
             local primary = player:getPrimaryHandItem();
             local listOfKnives = tostring(getScriptManager():getItemsTag("SharpKnife"));
             local listOfAxes = tostring(getScriptManager():getItemsTag("ChopTree"));
 
-            -- Adding context options
-            if isoTree:getSize() >= 2 then
+            -- First time looting tree
+            if isoTree:getSize() >= 2 and isoTree:getModData().THLDepletedLoot == nil then
                 local searchTreeOption = ISContextMenu:addOption(getText("ContextMenu_SearchInTree"), isoTree, SearchInTreeMenu.SearchInTree, playerNum);
+            else
+                if isoTree:getSize() >= 2 and getGametimeTimestamp() - isoTree:getModData().THLDepletedLoot > 86400 then
+                    local searchTreeOption = ISContextMenu:addOption(getText("ContextMenu_SearchInTree"), isoTree, SearchInTreeMenu.SearchInTree, playerNum);
+                end
             end
 
             if primary and (string.find(listOfKnives, primary:getType()) or string.find(listOfAxes, primary:getType())) then
