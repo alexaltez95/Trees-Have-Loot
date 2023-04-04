@@ -65,7 +65,6 @@ function CutBranchFromTreeAction:perform()
         player:getInventory():AddItem("Base.TreeBranch");
     end
 
-
     if ZombRand(isoTree:getSize()) == 0 then
         isoTree:getModData().THLBranchWasCut = getGametimeTimestamp();
     end
