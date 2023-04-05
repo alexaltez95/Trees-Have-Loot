@@ -57,7 +57,7 @@ function SearchInTreeAction:perform()
 
 	local obtainedItem = "";
 
-	local randomNumber = 13 - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize()
+	local randomNumber = ZombRand(13 - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize())
 	if randomNumber < 0 then
 		randomNumber = 0;
 	end
