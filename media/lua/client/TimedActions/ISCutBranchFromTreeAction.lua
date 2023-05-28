@@ -62,7 +62,9 @@ function CutBranchFromTreeAction:perform()
             end
         end
     else
-        player:getInventory():AddItem("Base.TreeBranch");
+        local item = player:getInventory():AddItem("Base.TreeBranch");
+        local textToDisplay = item:getDisplayName();
+        HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
     end
 
     if ZombRand(isoTree:getSize()) == 0 then

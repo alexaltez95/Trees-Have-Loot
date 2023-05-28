@@ -56,12 +56,12 @@ function SearchInTreeAction:perform()
 	local currentTemperature = climateManager:getTemperature();
 
 	local obtainedItem = "";
+	local item;
 
 	local randomNumber = ZombRand(13 - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize())
 	if randomNumber < 0 then
 		randomNumber = 0;
 	end
-	local item;
 
 	if randomNumber == 0 then
 		-- BIG TREES
@@ -164,18 +164,18 @@ function SearchInTreeAction:perform()
 		item:setAge(ZombRandFloat(freshLimit, item:getOffAgeMax()));
 	end
 
+	local obtainedItem2 = "";
+	local item2;
+
 	if table.concat(FruitTreesDefinitions, ","):find(spriteName) then
 		--print("Tree is a fruit tree");
 		if isoTree:getModData().THLRecentlyAddedFruit == nil then
 			isoTree:getModData().THLRecentlyAddedFruit = 0;
 		end
-		-- Fruits may only be obtained if the loot were bugs
-		if isoTree:getSize() >= 4 and currentTemperature > 10 and not
-		(obtainedItem == "Base.TreeBranch" or obtainedItem == "Base.Twigs" or obtainedItem == "Base.WildEggs" or
-		obtainedItem == "Base.DeadBird" or obtainedItem == "Base.DeadSquirrel" or obtainedItem == "Base.DeadMouse" or obtainedItem == "Base.DeadRat") and
+		if isoTree:getSize() >= 4 and currentTemperature > 10 and
 		getGametimeTimestamp() - isoTree:getModData().THLRecentlyAddedFruit > 604800 then
-			--print("Tree is big and player did not obtained a Branch, Twig or Wild Egg");
-			local randNum = ZombRand(45 - currentTemperature - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize());
+			--print("Tree is big and player did not obtained a Branch");
+			local randNum = ZombRand(40 - currentTemperature - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize());
 			if randNum < 0 then
 				randNum = 0;
 			end
@@ -185,22 +185,23 @@ function SearchInTreeAction:perform()
 				if isoTree:getModData().THLAssignedFruit == nil then
 					--print("New tree, selecting a fruit to assign")
 					local randomNumber = ZombRand(1, #FruitsLoot);
-					local obtainedItem = FruitsLoot[randomNumber];
-					--print(obtainedItem)
-					item = player:getInventory():AddItem(obtainedItem);
-					isoTree:getModData().THLAssignedFruit = obtainedItem;
+					obtainedItem2 = FruitsLoot[randomNumber];
+					--print(obtainedItem2)
+					item2 = player:getInventory():AddItem(obtainedItem2);
+					isoTree:getModData().THLAssignedFruit = obtainedItem2;
 
-					local freshLimit = item:getOffAge() - (item:getOffAge() / 4);
-					item:setAge(ZombRandFloat(freshLimit, item:getOffAgeMax()));
+					local freshLimit = item2:getOffAge() - (item2:getOffAge() / 4);
+					item2:setAge(ZombRandFloat(freshLimit, item2:getOffAgeMax()));
 
-					--print(obtainedItem .. " added")
+					--print(obtainedItem2 .. " added")
 					--print("isoTree:getModData().THLAssignedFruit: " .. isoTree:getModData().THLAssignedFruit)
 				else
 					--print("Old tree, giving " .. isoTree:getModData().THLAssignedFruit)
-					item = player:getInventory():AddItem(isoTree:getModData().THLAssignedFruit);
+					item2 = player:getInventory():AddItem(isoTree:getModData().THLAssignedFruit);
+					obtainedItem2 = isoTree:getModData().THLAssignedFruit;
 
-					local freshLimit = item:getOffAge() - (item:getOffAge() / 4);
-					item:setAge(ZombRandFloat(freshLimit, item:getOffAgeMax()));
+					local freshLimit = item2:getOffAge() - (item2:getOffAge() / 4);
+					item2:setAge(ZombRandFloat(freshLimit, item2:getOffAgeMax()));
 				end
 				if ZombRand(isoTree:getSize()) == 0 then
 					isoTree:getModData().THLRecentlyAddedFruit = getGametimeTimestamp();
@@ -221,19 +222,54 @@ function SearchInTreeAction:perform()
 		end
 	end
 
-	if obtainedItem ~= "" then
-		local newXp = ZombRand((player:getPerkLevel(Perks.PlantScavenging) + 1) * ZombRand(5, 10)) / 2
-		--print("XP: " .. newXp)
-		player:getXp():AddXP(Perks.PlantScavenging, newXp);
+	--print("obtainedItem: " .. obtainedItem)
+	--print("obtainedItem2: " .. obtainedItem2)
+	if obtainedItem ~= "" or obtainedItem2 ~= "" then
 
-		local textToDisplay = item:getDisplayName() .. " (" .. getText("IGUI_perks_Foraging") .. ": " .. newXp .. ")";
-		HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
+		if obtainedItem ~= "" and obtainedItem2 ~= "" then
+			--print("Obtained both items")
+			if player:getPerkLevel(Perks.PlantScavenging) == 10 then
+				local textToDisplay = item:getDisplayName() .. ", " .. item2:getDisplayName();
+				HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
+			else
+				local newXp = ZombRand((player:getPerkLevel(Perks.PlantScavenging) + 1) * ZombRand(5, 10)) / 2
+				--print("XP: " .. newXp)
+				player:getXp():AddXP(Perks.PlantScavenging, newXp);
+				local textToDisplay = item:getDisplayName() .. ", " .. item2:getDisplayName() .. " (" .. getText("IGUI_perks_Foraging") .. ": " .. newXp .. ")";
+				HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
+			end
+		elseif obtainedItem ~= "" then
+			--print("Obtained only first item")
+			if player:getPerkLevel(Perks.PlantScavenging) == 10 then
+				local textToDisplay = item:getDisplayName();
+				HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
+			else
+				local newXp = ZombRand((player:getPerkLevel(Perks.PlantScavenging) + 1) * ZombRand(5, 10)) / 2
+				--print("XP: " .. newXp)
+				player:getXp():AddXP(Perks.PlantScavenging, newXp);
+				local textToDisplay = item:getDisplayName() .. " (" .. getText("IGUI_perks_Foraging") .. ": " .. newXp .. ")";
+				HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
+			end
+		elseif obtainedItem2 ~= "" then
+			--print("Obtained only second item")
+			if player:getPerkLevel(Perks.PlantScavenging) == 10 then
+				local textToDisplay = item2:getDisplayName();
+				HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
+			else
+				local newXp = ZombRand((player:getPerkLevel(Perks.PlantScavenging) + 1) * ZombRand(5, 10)) / 2
+				--print("XP: " .. newXp)
+				player:getXp():AddXP(Perks.PlantScavenging, newXp);
+				local textToDisplay = item2:getDisplayName() .. " (" .. getText("IGUI_perks_Foraging") .. ": " .. newXp .. ")";
+				HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
+			end
+		end
+
 		if ZombRand(isoTree:getSize()) == 0 then
 			isoTree:getModData().THLDepletedLoot = getGametimeTimestamp();
 			--print("isoTree:getModData().THLDepletedLoot: " .. isoTree:getModData().THLDepletedLoot)
 		end
-	end
 
+	end
 end
 
 function SearchInTreeAction:new(player, isoTree, time)
