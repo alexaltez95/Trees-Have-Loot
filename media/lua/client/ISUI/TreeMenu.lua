@@ -16,6 +16,7 @@ function SearchInTreeMenu.doMenu(playerNum, ISContextMenu, worldObjects)
             if isoTree:getSize() >= 2 and isoTree:getModData().THLDepletedLoot == nil then
                 local searchTreeOption = ISContextMenu:addOption(getText("ContextMenu_SearchInTree"), isoTree, SearchInTreeMenu.SearchInTree, playerNum);
             else
+                -- Looting after the first time and after the necessary time passed to respawn loot
                 if isoTree:getSize() >= 2 and getGametimeTimestamp() - isoTree:getModData().THLDepletedLoot > 86400 then
                     local searchTreeOption = ISContextMenu:addOption(getText("ContextMenu_SearchInTree"), isoTree, SearchInTreeMenu.SearchInTree, playerNum);
                 end
@@ -23,10 +24,11 @@ function SearchInTreeMenu.doMenu(playerNum, ISContextMenu, worldObjects)
 
             if primary and (string.find(listOfKnives, primary:getType()) or string.find(listOfAxes, primary:getType())) then
                 -- First time cutting branches
-                if isoTree:getSize() >= 2 and isoTree:getModData().THLBranchWasCut == nil then
+                if isoTree:getSize() >= 4 and isoTree:getModData().THLBranchWasCut == nil then
                     local cutBranchFromTreeOption = ISContextMenu:addOption(getText("ContextMenu_CutBranchFromTree"), isoTree, SearchInTreeMenu.CutBranchFromTree, playerNum);
                 else
-                    if isoTree:getSize() >= 2 and getGametimeTimestamp() - isoTree:getModData().THLBranchWasCut > 2592000 then
+                    -- Cutting a branch after the first time and after the necessary time passed to regrow a branch
+                    if isoTree:getSize() >= 4 and getGametimeTimestamp() - isoTree:getModData().THLBranchWasCut > 2592000 then
                         local cutBranchFromTreeOption = ISContextMenu:addOption(getText("ContextMenu_CutBranchFromTree"), isoTree, SearchInTreeMenu.CutBranchFromTree, playerNum);
                     end
                 end
