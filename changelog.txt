@@ -2,3 +2,4 @@
 - Halved the chances for a tree to keep having branches after cutting one.
 - Removed Branches loot from trees with size 2-3.
 - Fixed a bug where looting trees of size exactly 2 was never giving loot.
+- When there isn't more loot or there aren't more branches in the tree (or small tree), the options will be displayed in red letters instead of not showing them.
