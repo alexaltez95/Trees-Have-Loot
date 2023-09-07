@@ -66,6 +66,7 @@ function SearchInTreeAction:perform()
 	if randomNumber == 0 then
 		-- BIG TREES
 		if isoTree:getSize() >= 4 then
+			--print("Looting Big tree")
 			-- Very cold (Winter)
 			if currentTemperature < 7 then
 				randomNumber = ZombRand(1, #BigWinterTreeLoot);
@@ -115,8 +116,8 @@ function SearchInTreeAction:perform()
 			end
 
 			-- SMALL TREES
-		elseif isoTree:getSize() > 2 then
-
+		elseif isoTree:getSize() >= 2 then
+			--print("Looting Small tree")
 			-- Very cold (Winter)
 			if currentTemperature < 7 then
 				randomNumber = ZombRand(1, #SmallWinterTreeLoot);

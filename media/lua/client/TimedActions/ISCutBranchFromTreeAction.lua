@@ -21,15 +21,9 @@ function CutBranchFromTreeAction:start()
     if primary:getCategories():contains("Axe") then
         self:setActionAnim(CharacterActionAnims.Chop_tree);
     else
-        if isoTree:getSize() >= 4 then
-            self:setActionAnim("Loot");
-            player:clearVariable("LootPosition");
-            self:setAnimVariable("LootPosition", "High");
-        elseif isoTree:getSize() >= 2 then
-            self:setActionAnim("Loot");
-            player:clearVariable("LootPosition");
-            self:setAnimVariable("LootPosition", "");
-        end
+        self:setActionAnim("Loot");
+        player:clearVariable("LootPosition");
+        self:setAnimVariable("LootPosition", "High");
     end
     self:setOverrideHandModels(primary, nil);
 end
@@ -67,7 +61,7 @@ function CutBranchFromTreeAction:perform()
         HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
     end
 
-    if ZombRand(isoTree:getSize()) == 0 then
+    if ZombRand(isoTree:getSize() / 2) == 0 then
         isoTree:getModData().THLBranchWasCut = getGametimeTimestamp();
     end
 
