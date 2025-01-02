@@ -58,10 +58,12 @@ function SearchInTreeAction:perform()
 	local obtainedItem = "";
 	local item;
 
-	local randomNumber = ZombRand(13 - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize())
+	local randomNumber = math.max(0, ZombRand(17 - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize()))
+
+	--[[ local randomNumber = ZombRand(13 - player:getPerkLevel(Perks.PlantScavenging) - isoTree:getSize())
 	if randomNumber < 0 then
 		randomNumber = 0;
-	end
+	end ]]
 
 	if randomNumber == 0 then
 		-- BIG TREES
