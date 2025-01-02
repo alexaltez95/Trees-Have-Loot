@@ -171,6 +171,35 @@ function getLootTableForTemperature(currentTemperature, treeSize)
 end
 
 --[[
+	Retrieves a random item from a given loot table based on their weights.
+
+	@param lootTable (table) - A table containing loot items, where each item is a table with 'item' and 'weight' fields.
+	
+	@return (any) - The randomly selected item from the loot table.
+	
+	The function works by first calculating the total weight of all items in the loot table.
+	It then generates a random number within the range of the total weight.
+	Finally, it iterates through the loot table, summing the weights until the cumulative weight exceeds the random number,
+	at which point it returns the corresponding item.
+]]
+function getRandomItemFromLootTable(lootTable)
+    local totalWeight = 0
+    for _, loot in ipairs(lootTable) do
+        totalWeight = totalWeight + loot.weight
+    end
+
+    local randomWeight = ZombRand(totalWeight)
+    local cumulativeWeight = 0
+
+    for _, loot in ipairs(lootTable) do
+        cumulativeWeight = cumulativeWeight + loot.weight
+        if randomWeight < cumulativeWeight then
+            return loot.item
+        end
+    end
+end
+
+--[[
 	Adds a random item from the provided loot table to the player's inventory.
 
 	@param player - The player object to whom the item will be added.
@@ -179,8 +208,7 @@ end
 	@return The item that was added to the player's inventory.
 ]]
 function addItemToInventory(player, lootTable)
-    local randomNumber = ZombRand(1, #lootTable)
-    local obtainedItem = lootTable[randomNumber]
+    local obtainedItem = getRandomItemFromLootTable(lootTable)
     return player:getInventory():AddItem(obtainedItem)
 end
 
