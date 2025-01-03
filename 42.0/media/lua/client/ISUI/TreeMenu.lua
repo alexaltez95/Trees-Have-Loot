@@ -121,6 +121,18 @@ function table.contains(table, element)
     return false
 end
 
+
+--[[
+    Description:
+    Initiates the action of searching in a tree for loot by the specified player.
+    The player will walk to the tree if they are not already adjacent to it.    
+
+    @param isoTree - The tree object to search.
+    @param playerNum - The player number performing the search.
+
+    The function retrieves the specific player using the player number, checks if the player is adjacent to the tree,
+    and if so, adds a new SearchInTreeAction to the ISTimedActionQueue with a duration of 150.
+]]
 function SearchInTreeMenu.SearchInTree(isoTree, playerNum)
     local player = getSpecificPlayer(playerNum)
     if luautils.walkAdj(player, isoTree:getSquare()) then
@@ -128,10 +140,23 @@ function SearchInTreeMenu.SearchInTree(isoTree, playerNum)
     end
 end
 
+--[[
+    Function: SearchInTreeMenu.CutBranchFromTree
+
+    Description:
+    Initiates the action of cutting a branch from a tree by the specified player.
+    The player will walk to the tree if they are not already adjacent to it.
+
+    @param isoTree - The tree object to search.
+    @param playerNum - The player number performing the search.
+
+    The function retrieves the specific player using the player number, checks if the player is adjacent to the tree,
+    and if so, adds a new CutBranchFromTree to the ISTimedActionQueue with a duration of 25.
+]]
 function SearchInTreeMenu.CutBranchFromTree(isoTree, playerNum)
     local player = getSpecificPlayer(playerNum)
     if luautils.walkAdj(player, isoTree:getSquare()) then
-        ISTimedActionQueue.add(CutBranchFromTreeAction:new(player, isoTree, 50));
+        ISTimedActionQueue.add(CutBranchFromTreeAction:new(player, isoTree, 25));
     end
 end
 
