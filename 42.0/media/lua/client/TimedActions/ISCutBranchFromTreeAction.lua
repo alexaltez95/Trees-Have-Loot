@@ -47,7 +47,11 @@ function CutBranchFromTreeAction:perform()
     local spriteName = isoTree:getSprite():getName();
 
     if primary:getCategories():contains("Axe") then
-        treeSquare:AddWorldInventoryItem("Base.Sapling", treeSquare:getX() + ZombRand(0, 10)/10, treeSquare:getY() + ZombRand(0, 10)/10, treeSquare:getZ());
+        if ZombRand(2) == 0 then
+            treeSquare:AddWorldInventoryItem("Base.Sapling", treeSquare:getX() + ZombRand(0, 10)/10, treeSquare:getY() + ZombRand(0, 10)/10, treeSquare:getZ());
+        else
+            treeSquare:AddWorldInventoryItem("Base.TreeBranch2", treeSquare:getX() + ZombRand(0, 10)/10, treeSquare:getY() + ZombRand(0, 10)/10, treeSquare:getZ());
+        end
         if ZombRand(30 - player:getPerkLevel(Perks.Strength)) == 0 then
             if ZombRand(2) == 0 then
                 treeSquare:AddWorldInventoryItem("Base.DeadSquirrel", treeSquare:getX() + ZombRand(0, 10)/10, treeSquare:getY() + ZombRand(0, 10)/10, treeSquare:getZ());
@@ -56,9 +60,15 @@ function CutBranchFromTreeAction:perform()
             end
         end
     else
-        local item = player:getInventory():AddItem("Base.Sapling");
-        local textToDisplay = item:getDisplayName();
-        HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
+        if ZombRand(2) == 0 then
+            local item = player:getInventory():AddItem("Base.Sapling");
+            local textToDisplay = item:getDisplayName();
+            HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
+        else
+            local item = player:getInventory():AddItem("Base.TreeBranch2");
+            local textToDisplay = item:getDisplayName();
+            HaloTextHelper.addTextWithArrow(player, textToDisplay, true, HaloTextHelper.getColorGreen());
+        end
     end
 
     if ZombRand(isoTree:getSize() / 2) == 0 then
